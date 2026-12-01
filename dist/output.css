@@ -774,6 +774,11 @@ video {
   height: 2.25rem;
 }
 
+.size-2 {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
 .h-16 {
   height: 4rem;
 }
@@ -913,6 +918,16 @@ video {
 
 .bg-transparent {
   background-color: transparent;
+}
+
+.bg-\[\#8a847a\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(138 132 122 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#e0805e\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 128 94 / var(--tw-bg-opacity, 1));
 }
 
 .object-cover {
@@ -1078,6 +1093,16 @@ video {
 
 .text-tx3 {
   color: var(--tx3);
+}
+
+.text-\[\#aaa398\] {
+  --tw-text-opacity: 1;
+  color: rgb(170 163 152 / var(--tw-text-opacity, 1));
+}
+
+.text-\[\#e0805e\] {
+  --tw-text-opacity: 1;
+  color: rgb(224 128 94 / var(--tw-text-opacity, 1));
 }
 
 .outline-none {

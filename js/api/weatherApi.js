@@ -4,7 +4,7 @@ export const getWeatherData = async (city = "safi") =>{
 
     const params = new URLSearchParams({
         place_id : city ,
-        sections : "current,hourly",
+        sections : "current,hourly,alerts",
         language : "en",
         units : "metric",
         key : WEATHER_API_KEY
