@@ -61,3 +61,13 @@ export const showPlants =(plants)=>{
 
 
 }
+
+// showing error
+
+export const showError =(message)=>{
+
+    const messageSlot = document.querySelector("#error-message");
+    messageSlot.textContent = message;
+    messageSlot.classList.remove("hidden")
+
+}

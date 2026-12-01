@@ -1,12 +1,17 @@
 import { getPlantsData } from "./api/plantsApi.js";
-import { showPlants } from "./ui/ui.js";
-
-const tempData = await getPlantsData()
-console.log(tempData);
+import { showError, showPlants } from "./ui/ui.js";
+import { state } from "./state.js";
 
 const main = async()=>{
-
-    showPlants(tempData)
+    
+    try {
+        
+        state.palnts = await getPlantsData()
+        showPlants(state.palnts)
+    } catch (error) {
+        console.error(error)
+        showError(error.message);
+    }
 
 }
 main();
