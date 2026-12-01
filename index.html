@@ -116,7 +116,6 @@
       />
     </header>
 
-
     <!-- Main dashboard content -->
     <main
       class="mx-auto grid max-w-[1440px] animate-rise gap-6 p-4 motion-reduce:animate-none lg:p-8"
@@ -144,44 +143,50 @@
             <svg class="i"><use href="#pin" /></svg>Safi
           </div>
           <div>
-            <b class="text-[32px] font-medium leading-none">24°C</b>
-            <div class="mt-1 text-tx2">Sunny</div>
+            <b id="weather-temp" class="text-[32px] font-medium leading-none">24°C</b>
+            <div id="weather-summary" class="mt-1 text-tx2">Sunny</div>
           </div>
           <div class="grid gap-1 text-tx2">
             <span class="flex items-center gap-2"
-              ><svg class="i"><use href="#wind" /></svg>12 km/h wind</span
+              ><svg class="i"><use href="#wind" /></svg><span id="weather-wind">12 km/h wind</span></span
             >
             <span class="flex items-center gap-2"
-              ><svg class="i"><use href="#drop" /></svg>0% rain</span
+              ><svg class="i"><use href="#drop" /></svg><span id="weather-rain">0% rain</span></span
             >
           </div>
-          <div class="col-span-2 mt-2 border-t border-line pt-3 text-tx2">
+          <div id="weather-note" class="col-span-2 mt-2 border-t border-line pt-3 text-tx2">
             Good conditions for watering
           </div>
         </aside>
       </section>
 
-
       <!-- Inventory statistics -->
       <section class="grid gap-4 lg:grid-cols-[1fr_1fr_1.5fr]">
         <div class="rounded-2xl border border-line bg-card px-6 py-5">
           <span class="text-tx2">Plant references</span
-          ><b id="plantReference" class="mt-2 block text-[32px] font-medium leading-none">0</b>
+          ><b
+            id="plantReference"
+            class="mt-2 block text-[32px] font-medium leading-none"
+            >0</b
+          >
         </div>
         <div class="rounded-2xl border border-line bg-card px-6 py-5">
           <span class="text-tx2">Total units</span
-          ><b id="totalUnits" class="mt-2 block text-[32px] font-medium leading-none">0</b>
+          ><b
+            id="totalUnits"
+            class="mt-2 block text-[32px] font-medium leading-none"
+            >0</b
+          >
         </div>
         <div class="rounded-2xl border border-line bg-card px-6 py-5">
           <span class="text-tx2">Inventory value</span
-          ><b id="incomeValue" class="mt-2 block text-[32px] font-medium leading-none"
-            >0<small class="ml-1 text-base font-normal text-tx3"
-              >DH</small
-            ></b
+          ><b
+            id="incomeValue"
+            class="mt-2 block text-[32px] font-medium leading-none"
+            >0<small class="ml-1 text-base font-normal text-tx3">DH</small></b
           >
         </div>
       </section>
-
 
       <!-- Plant inventory and side information -->
       <section id="inv" class="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
@@ -216,9 +221,9 @@
             </button>
           </div>
 
-          <!--grid container of the plants cards--> 
+          <!--grid container of the plants cards-->
 
-         <!-- <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <!-- <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             
             <article
               class="grid gap-3 rounded-2xl border border-line bg-bg p-2"
@@ -342,34 +347,27 @@
             </article>
           </div> -->
 
-
-          <div id="plants" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          </div>
-          <p id="error-message" class="hidden  px-4 py-3 text-[#e0805e]"></p>
-
+          <div
+            id="plants"
+            class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+          ></div>
+          <p id="error-message" class="hidden px-4 py-3 text-[#e0805e]"></p>
         </div>
 
         <aside class="grid gap-6">
           <div class="panel">
-            <h2 class="flex items-center gap-2 text-lg font-medium leading-6">
-              <svg class="i text-bad"><use href="#warn" /></svg>Stock alert
-            </h2>
-            <p class="text-tx2">1 plant is running low</p>
-            <div class="mt-4 grid grid-cols-[48px_1fr] items-center gap-3">
-              <img
-                src="./assets/images/monstera.jpg"
-                alt=""
-                class="size-12 rounded-lg object-cover"
-              />
-              <div>
-                <b class="block font-medium">Monstera Deliciosa</b
-                ><small class="text-[13px] text-tx2">2 units remaining</small>
-              </div>
-            </div>
-            <button class="ghost mt-4">
-              View details <svg class="i"><use href="#arr" /></svg>
-            </button>
-          </div>
+  <h2 class="flex items-center gap-2 text-lg font-medium leading-6">
+    <svg class="i text-bad"><use href="#warn" /></svg>Stock alert
+  </h2>
+
+  <p id="alert-text" class="text-tx2"></p>
+
+  <div id="alert-list" class="mt-4 grid max-h-64 gap-3 overflow-y-auto"></div>
+
+  <button class="ghost mt-4">
+    View details <svg class="i"><use href="#arr" /></svg>
+  </button>
+</div>
           <div class="panel">
             <h2 class="mb-4 text-lg font-medium leading-6">Quick actions</h2>
             <div class="grid grid-cols-2 gap-2">

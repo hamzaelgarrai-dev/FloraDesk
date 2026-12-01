@@ -59,7 +59,7 @@ export const showPlants =(plants)=>{
                     ${plant.quantity} units${low ? ", critical" : ""}
                     </span><b
                     class="bg-tag py-0.5 pl-4 pr-2 font-medium text-tx [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]"
-                    >${plant.price}</b
+                    >${plant.price}DH</b
                   >
                 </div>
               </div>
@@ -71,10 +71,60 @@ export const showPlants =(plants)=>{
 
 
     
+}
+
+// showing stock alert panel
+
+export const showStockAlert =(plants)=>{
+
+    const lowPlants = plants.filter(plant=>plant.quantity <= LOW_STOCK).sort((a,b)=> a.quantity - b.quantity);
+
+    const text = document.querySelector("#alert-text");
+    const list = document.querySelector("#alert-list");
+
+    if(lowPlants.length === 0){
+        text.textContent = "All plants are well stocked"
+        list.innerHTML = ""
+        return;
+    }
+
+    text.textContent = `${lowPlants.length} plant${lowPlants.length > 1 ? "s are" : " is"} running low`;
 
 
+     list.innerHTML = lowPlants
+    .map((plant) => `
+      <div class="grid grid-cols-[48px_1fr] items-center gap-3">
+        <img src="${plant.image}" alt="${plant.name}" class="size-12 rounded-lg object-cover" />
+        <div>
+          <b class="block font-medium">${plant.name}</b>
+          <small class="text-[13px] text-tx2">
+            ${plant.quantity === 0 ? "Out of stock" : `${plant.quantity} units remaining`}
+          </small>
+        </div>
+      </div>`
+    )
+    .join("");
+}
+
+
+// showing weather stats 
+
+export const showWeather =(data)=>{
+
+    const current = data.current;
+
+    document.querySelector("#weather-temp").textContent = `${Math.round(current.temperature)}°C`;
+    document.querySelector("#weather-summary").textContent = current.summary;
+    document.querySelector("#weather-wind").textContent = `${current.wind.speed} m/s wind`;
+    document.querySelector("#weather-rain").textContent = `${current.precipitation.total} mm rain`;
+
+    document.querySelector("#weather-note").textContent =
+    current.precipitation.total === 0
+      ? "Good conditions for watering"
+      : "Rain now, you can skip watering";
 
 }
+
 
 // showing error
 
