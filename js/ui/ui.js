@@ -115,7 +115,7 @@ export const showWeather =(data)=>{
 
     document.querySelector("#weather-temp").textContent = `${Math.round(current.temperature)}°C`;
     document.querySelector("#weather-summary").textContent = current.summary;
-    document.querySelector("#weather-wind").textContent = `${current.wind.speed} m/s wind`;
+    document.querySelector("#weather-wind").textContent = `${current.wind.speed} km/h wind`;
     document.querySelector("#weather-rain").textContent = `${current.precipitation.total} mm rain`;
 
     document.querySelector("#weather-note").textContent =
@@ -128,10 +128,17 @@ export const showWeather =(data)=>{
 
 // showing error
 
-export const showError =(message)=>{
+export const showPlantsError =(message)=>{
 
-    const messageSlot = document.querySelector("#error-message");
-    messageSlot.textContent = message;
-    messageSlot.classList.remove("hidden")
+    const plantErrorMessage = document.querySelector("#plant-error-message");
+    plantErrorMessage.textContent = message;
+    plantErrorMessage.classList.remove("hidden")
+
+}
+
+export const showWeatherError = (message)=>{
+    const weatherErrorMessage = document.querySelector("#weather-error-message")
+    weatherErrorMessage.textContent = message;
+    weatherErrorMessage.classList.remove("hidden");
 
 }

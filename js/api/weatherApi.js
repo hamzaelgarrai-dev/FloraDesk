@@ -6,7 +6,7 @@ export const getWeatherData = async (city = "safi") =>{
         place_id : city ,
         sections : "current,hourly,alerts",
         language : "en",
-        units : "metric",
+        units : "ca",
         key : WEATHER_API_KEY
     });
 

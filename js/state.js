@@ -1,5 +1,6 @@
 export const state = {
-    palnts  : [],
+    plants  : [],
+    weather : null,
     search : "",
     category : "All",
     sortBy : ""

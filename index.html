@@ -139,23 +139,24 @@
           aria-label="Weather in Safi"
           class="grid w-full grid-cols-[auto_1fr] items-center gap-x-6 gap-y-1 rounded-2xl border border-line bg-card px-5 py-4 lg:w-auto lg:min-w-[340px]"
         >
+        <p id="weather-error-message" class="hidden px-4 py-3 text-[#e0805e]"></p>
           <div class="col-span-2 flex items-center gap-2 text-tx2">
-            <svg class="i"><use href="#pin" /></svg>Safi
+            <svg class="i"><use href="#pin" /></svg>
           </div>
           <div>
-            <b id="weather-temp" class="text-[32px] font-medium leading-none">24°C</b>
-            <div id="weather-summary" class="mt-1 text-tx2">Sunny</div>
+            <b id="weather-temp" class="text-[32px] font-medium leading-none"></b>
+            <div id="weather-summary" class="mt-1 text-tx2"></div>
           </div>
           <div class="grid gap-1 text-tx2">
             <span class="flex items-center gap-2"
-              ><svg class="i"><use href="#wind" /></svg><span id="weather-wind">12 km/h wind</span></span
+              ><svg class="i"><use href="#wind" /></svg><span id="weather-wind"></span></span
             >
             <span class="flex items-center gap-2"
-              ><svg class="i"><use href="#drop" /></svg><span id="weather-rain">0% rain</span></span
+              ><svg class="i"><use href="#drop" /></svg><span id="weather-rain"></span></span
             >
           </div>
           <div id="weather-note" class="col-span-2 mt-2 border-t border-line pt-3 text-tx2">
-            Good conditions for watering
+        
           </div>
         </aside>
       </section>
@@ -351,7 +352,7 @@
             id="plants"
             class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
           ></div>
-          <p id="error-message" class="hidden px-4 py-3 text-[#e0805e]"></p>
+          <p id="plant-error-message" class="hidden px-4 py-3 text-[#e0805e]"></p>
         </div>
 
         <aside class="grid gap-6">
