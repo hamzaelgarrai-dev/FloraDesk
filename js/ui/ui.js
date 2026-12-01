@@ -2,6 +2,20 @@ const LOW_STOCK = 5;
 
 //STATS
 
+export const showStats =(plants)=>{
+
+    const totalRefrence = new Set(plants.map(plant =>plant.category)).size
+
+    const totalUnits = plants.reduce((sum , plant)=> sum + plant.quantity, 0)
+    const incomeValue = plants.reduce((sum , plant) => sum + plant.quantity * plant.price , 0)
+
+
+    document.querySelector("#plantReference").textContent = totalRefrence;
+    document.querySelector("#totalUnits").textContent = totalUnits.toLocaleString();
+    document.querySelector("#incomeValue").textContent = `${incomeValue.toLocaleString()} DH`;
+
+}
+
 
 
 //RENDRING PLANTS
