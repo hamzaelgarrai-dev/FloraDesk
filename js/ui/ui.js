@@ -63,9 +63,14 @@ export const showPlants =(plants)=>{
                   >
                 </div>
               </div>
-              <button class="ghost">
-                View details <svg class="i"><use href="#arr" /></svg>
-              </button>
+              <div class="grid grid-rows-2 gap-2">
+                <button type="button" data-action="edit" data-id="${plant.id}" class="ghost">
+                    Edit
+                </button>
+                <button type="button" data-action="delete" data-id="${plant.id}" class="ghost">
+                    Delete
+                </button>
+            </div>
             </article>`;
     }).join("")
 

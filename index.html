@@ -216,6 +216,7 @@
               <option>Price</option>
             </select>
             <button
+              data-open-form
               class="inline-flex h-9 items-center gap-2 rounded-lg bg-ac px-4 font-medium text-acfg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac"
             >
               <svg class="i"><use href="#plus" /></svg>Add plant
@@ -372,7 +373,7 @@
           <div class="panel">
             <h2 class="mb-4 text-lg font-medium leading-6">Quick actions</h2>
             <div class="grid grid-cols-2 gap-2">
-              <button class="ghost !justify-start px-3">
+              <button data-open-form class="ghost !justify-start px-3">
                 <svg class="i"><use href="#plus" /></svg>Add plant
               </button>
               <button class="ghost !justify-start px-3">
@@ -419,6 +420,50 @@
           </div>
         </div>
       </section>
+      <dialog id="plant-dialog"
+  class="m-auto w-full max-w-lg rounded-2xl border border-white/10 bg-[#1c1a18] p-6 text-[#efe9de] backdrop:bg-black/60">
+  <h2 class="mb-5 text-lg font-medium">Add plant</h2>
+
+  <form id="plant-form" class="grid gap-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="grid gap-1 text-[#aaa398]">Name
+        <input name="name" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+      </label>
+      <label class="grid gap-1 text-[#aaa398]">Scientific name
+        <input name="scientificName" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+      </label>
+
+      <label class="grid gap-1 text-[#aaa398]">Category
+        <input name="category" list="category-list" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+        <datalist id="category-list"></datalist>
+      </label>
+      <label class="grid gap-1 text-[#aaa398]">Exposition
+        <input name="exposition" list="exposition-list" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+        <datalist id="exposition-list"></datalist>
+      </label>
+
+      <label class="grid gap-1 text-[#aaa398]">Watering
+        <input name="watering" list="watering-list" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+        <datalist id="watering-list"></datalist>
+      </label>
+      <label class="grid gap-1 text-[#aaa398]">Quantity
+        <input name="quantity" type="number" min="0" step="1" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+      </label>
+
+      <label class="grid gap-1 text-[#aaa398]">Price (DH)
+        <input name="price" type="number" min="0" step="0.5" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+      </label>
+      <label class="grid gap-1 text-[#aaa398]">Image URL
+        <input name="image" type="url" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
+      </label>
+    </div>
+
+    <div class="mt-2 flex justify-end gap-2">
+      <button type="button" id="plant-cancel" class="h-9 rounded-lg px-4 text-[#aaa398] hover:bg-[#262421]">Cancel</button>
+      <button type="submit" class="h-9 rounded-lg bg-[#9ccc7a] px-4 font-medium text-[#161513] hover:brightness-110">Save plant</button>
+    </div>
+  </form>
+</dialog>
     </main>
   </body>
 </html>
