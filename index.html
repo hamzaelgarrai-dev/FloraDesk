@@ -101,13 +101,7 @@
       <a href="#" class="flex items-center gap-2 text-lg font-semibold"
         ><svg class="i !size-5 text-ac"><use href="#leaf" /></svg>FloraDesk</a
       >
-      <label class="search w-80 max-w-full flex-1 bg-card lg:flex-none"
-        ><svg class="i"><use href="#search" /></svg
-        ><input
-          placeholder="Search"
-          aria-label="Search plants"
-          class="w-full bg-transparent text-tx outline-none"
-      /></label>
+      
       <span class="flex-1"></span>
       <img
         class="size-9 rounded-full object-cover"
@@ -421,48 +415,77 @@
         </div>
       </section>
       <dialog id="plant-dialog"
-  class="m-auto w-full max-w-lg rounded-2xl border border-white/10 bg-[#1c1a18] p-6 text-[#efe9de] backdrop:bg-black/60">
-  <h2 class="mb-5 text-lg font-medium">Add plant</h2>
+  class="m-auto w-full max-w-2xl rounded-2xl border border-black/10 bg-white p-0 text-[#1f1b16] shadow-xl backdrop:bg-black/60">
 
-  <form id="plant-form" class="grid gap-4">
-    <div class="grid gap-4 sm:grid-cols-2">
-      <label class="grid gap-1 text-[#aaa398]">Name
-        <input name="name" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-      </label>
-      <label class="grid gap-1 text-[#aaa398]">Scientific name
-        <input name="scientificName" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-      </label>
+  <div class="p-8">
+    <h2 class="mb-6 text-xl font-medium">Add plant</h2>
 
-      <label class="grid gap-1 text-[#aaa398]">Category
-        <input name="category" list="category-list" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-        <datalist id="category-list"></datalist>
-      </label>
-      <label class="grid gap-1 text-[#aaa398]">Exposition
-        <input name="exposition" list="exposition-list" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-        <datalist id="exposition-list"></datalist>
-      </label>
+    <!-- novalidate: our own validation shows the errors under each input -->
+    <form id="plant-form" class="grid gap-5" novalidate>
+      <div class="grid gap-5 sm:grid-cols-2">
 
-      <label class="grid gap-1 text-[#aaa398]">Watering
-        <input name="watering" list="watering-list" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-        <datalist id="watering-list"></datalist>
-      </label>
-      <label class="grid gap-1 text-[#aaa398]">Quantity
-        <input name="quantity" type="number" min="0" step="1" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-      </label>
+        <label class="grid content-start gap-1 text-[#5e554a]">Name
+          <input name="name"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="name" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
 
-      <label class="grid gap-1 text-[#aaa398]">Price (DH)
-        <input name="price" type="number" min="0" step="0.5" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-      </label>
-      <label class="grid gap-1 text-[#aaa398]">Image URL
-        <input name="image" type="url" required class="h-9 rounded-lg border border-white/10 bg-[#161513] px-3 text-[#efe9de] outline-none focus:border-[#9ccc7a]">
-      </label>
-    </div>
+        <label class="grid content-start gap-1 text-[#5e554a]">Scientific name
+          <input name="scientificName"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="scientificName" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
 
-    <div class="mt-2 flex justify-end gap-2">
-      <button type="button" id="plant-cancel" class="h-9 rounded-lg px-4 text-[#aaa398] hover:bg-[#262421]">Cancel</button>
-      <button type="submit" class="h-9 rounded-lg bg-[#9ccc7a] px-4 font-medium text-[#161513] hover:brightness-110">Save plant</button>
-    </div>
-  </form>
+        <label class="grid content-start gap-1 text-[#5e554a]">Category
+          <input name="category"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="category" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Exposition
+          <input name="exposition"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="exposition" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Watering
+          <input name="watering"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="watering" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Quantity
+          <input name="quantity" type="number" min="0" step="1"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="quantity" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Price (DH)
+          <input name="price" type="number" min="0" step="0.5"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="price" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+        <label class="grid content-start gap-1 text-[#5e554a]">Image URL
+          <input name="image" type="url"
+            class="h-10 rounded-lg border border-black/15 bg-white px-3 text-[#1f1b16] outline-none focus:border-[#3f7a2e] aria-[invalid=true]:border-[#b84a2a]">
+          <p data-error="image" class="hidden text-xs text-[#b84a2a]"></p>
+        </label>
+
+      </div>
+
+      <!-- for server errors only (for example "Failed to create the plant") -->
+      <p id="form-error" class="hidden text-sm text-[#b84a2a]"></p>
+
+      <div class="mt-2 flex justify-end gap-2">
+        <button type="button" id="plant-cancel"
+          class="h-10 rounded-lg px-4 text-[#5e554a] hover:bg-black/5">Cancel</button>
+        <button type="submit"
+          class="h-10 rounded-lg bg-[#3f7a2e] px-5 font-medium text-white hover:brightness-110">Save plant</button>
+      </div>
+    </form>
+  </div>
+
 </dialog>
     </main>
   </body>

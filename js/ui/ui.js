@@ -131,7 +131,7 @@ export const showWeather =(data)=>{
 }
 
 
-// showing error
+// showing plants error
 
 export const showPlantsError =(message)=>{
 
@@ -141,9 +141,23 @@ export const showPlantsError =(message)=>{
 
 }
 
+// showing weather error
+
 export const showWeatherError = (message)=>{
     const weatherErrorMessage = document.querySelector("#weather-error-message")
     weatherErrorMessage.textContent = message;
     weatherErrorMessage.classList.remove("hidden");
 
 }
+
+// showing form error
+
+export const showFormError = (message) => {
+  const box = document.querySelector("#form-error");
+  box.textContent = message;
+  box.classList.remove("hidden");
+};
+
+export const hideFormError = () => {
+  document.querySelector("#form-error").classList.add("hidden");
+};
