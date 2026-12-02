@@ -5,14 +5,14 @@ const LOW_STOCK = 5;
 export const showStats =(plants)=>{
 
     const totalRefrence = new Set(plants.map(plant =>plant.category)).size
-
+    const totalPlants = plants.length;
     const totalUnits = plants.reduce((sum , plant)=> sum + plant.quantity, 0)
     const incomeValue = plants.reduce((sum , plant) => sum + plant.quantity * plant.price , 0)
 
-
+    document.querySelector("#totalPlants").textContent = totalPlants
     document.querySelector("#plantReference").textContent = totalRefrence;
     document.querySelector("#totalUnits").textContent = totalUnits.toLocaleString();
-    document.querySelector("#incomeValue").textContent = `${incomeValue.toLocaleString()} DH`;
+    document.querySelector("#incomeValue").textContent = `${incomeValue.toLocaleString()}`;
 
 }
 
@@ -59,7 +59,7 @@ export const showPlants =(plants)=>{
                     ${plant.quantity} units${low ? ", critical" : ""}
                     </span><b
                     class="bg-tag py-0.5 pl-4 pr-2 font-medium text-tx [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]"
-                    >${plant.price}DH</b
+                    >${plant.price}</b
                   >
                 </div>
               </div>
@@ -150,6 +150,16 @@ export const showWeatherError = (message)=>{
 
 }
 
+// hiding plants error
+export const hidePlantsError = () => {
+  document.querySelector("#plant-error-message").classList.add("hidden");
+};
+
+// hiding weather error
+export const hideWeatherError = () => {
+  document.querySelector("#weather-error-message").classList.add("hidden");
+};
+
 // showing form error
 
 export const showFormError = (message) => {
@@ -158,6 +168,55 @@ export const showFormError = (message) => {
   box.classList.remove("hidden");
 };
 
+// hiding form error
 export const hideFormError = () => {
   document.querySelector("#form-error").classList.add("hidden");
+};
+
+// Show one message under each invalid input
+export const showFieldErrors = (errors) => {
+  for (const [field, message] of Object.entries(errors)) {
+    const text = document.querySelector(`[data-error="${field}"]`);
+    text.textContent = message;
+    text.classList.remove("hidden");
+
+    document.querySelector(`#plant-form [name="${field}"]`).setAttribute("aria-invalid", "true");
+  }
+};
+
+// Clear every field error (when opening the form or submitting again)
+export const clearFieldErrors = () => {
+  document.querySelectorAll("[data-error]").forEach((text) => {
+    text.textContent = "";
+    text.classList.add("hidden");
+  });
+  document.querySelectorAll("#plant-form [aria-invalid]").forEach((input) => {
+    input.removeAttribute("aria-invalid");
+  });
+};
+
+// Clear one field's error (when the user types in that field)
+export const clearFieldError = (field) => {
+  const text = document.querySelector(`[data-error="${field}"]`);
+  if (!text) return; 
+  text.textContent = "";
+  text.classList.add("hidden");
+  document.querySelector(`#plant-form [name="${field}"]`).removeAttribute("aria-invalid");
+};
+
+
+// Put a plant values into the form fields for editing
+
+export const fillPlantForm = (plant) => {
+  const form = document.querySelector("#plant-form");
+
+  for (const field of ["name", "scientificName", "category", "exposition", "watering", "quantity", "price", "image"]) {
+    form.elements[field].value = plant[field];
+  }
+};
+
+// Change the title and the button text of the form
+export const setFormMode = (mode) => {
+  document.querySelector("#form-title").textContent = mode === "edit" ? "Edit plant" : "Add plant";
+  document.querySelector("#form-submit").textContent = mode === "edit" ? "Save changes" : "Save plant";
 };

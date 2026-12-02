@@ -29,7 +29,7 @@ export const createPlant = async (plant) =>{
 
 export const updatePlant = async (id , plant) =>{
     const response = await fetch(`http://localhost:3000/plants/${id}` , {
-        method : "PUT",
+        method : "PATCH",
         headers : {"Content-Type" : "application/json"},
         body : JSON.stringify(plant)
     })
@@ -50,7 +50,7 @@ export const deletePlant = async (id) =>{
         }
 }
 
-export const filtetPlants = async (search = "" , category = "All" , sortBy = "name" , order = "asc") =>{
+export const filterPlants = async (search = "" , category = "All" , sortBy = "name" , order = "asc") =>{
 
     const params = new URLSearchParams();
 
