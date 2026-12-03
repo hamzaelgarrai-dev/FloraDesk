@@ -1,5 +1,5 @@
-import { getPlantsData , createPlant, deletePlant, updatePlant} from "./api/plantsApi.js";
-import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError} from "./ui/ui.js";
+import { getPlantsData , createPlant, deletePlant, updatePlant, filterPlants} from "./api/plantsApi.js";
+import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions} from "./ui/ui.js";
 import { state } from "./state.js";
 import { getWeatherData } from "./api/weatherApi.js";
 import { validatePlant , plantNameExists } from "./utils/validation.js";
@@ -9,14 +9,7 @@ const dialog = document.querySelector("#plant-dialog");
 const form = document.querySelector("#plant-form");
 const plantsContainer = document.querySelector("#plants")
 
-// refresh function helper
-const refresh = ()=>{
-    hidePlantsError();
-    showStats(state.plants);
-    showStockAlert(state.plants);
-    showPlants(state.plants);
 
-}
 
 // opening dialog event
 document.querySelectorAll("[data-open-form]").forEach((button) => {
@@ -129,6 +122,55 @@ plantsContainer.addEventListener("click", async (e) => {
   }
 });
 
+// handling search and filtring 
+const searchInput = document.querySelector("#searchInput");
+const categorySelect = document.querySelector("#categorySelect");
+const sortSelect = document.querySelector("#sortSelect");
+
+// charge the plants that match the filter
+const applyFilters = async () => {
+  try {
+    const [sortBy, order] = state.sortBy.split("-"); 
+    const plants = await filterPlants(state.search, state.category, sortBy, order);
+    showPlants(plants);   
+  } catch (error) {
+    console.error(error);
+    showPlantsError(error.message);
+  }
+};
+
+let timer;
+searchInput.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    state.search = searchInput.value.trim();
+    applyFilters();
+  }, 300);
+});
+
+categorySelect.addEventListener("change", () => {
+  state.category = categorySelect.value;
+  applyFilters();
+});
+
+sortSelect.addEventListener("change", () => {
+  state.sortBy = sortSelect.value;
+  applyFilters();
+});
+
+
+// refresh function helper
+const refresh = ()=>{
+    if (state.category !== "All" && !state.plants.some((p) => p.category === state.category)) {
+    state.category = "All";
+  }
+
+    fillCategoryOptions(state.plants, state.category);
+    hidePlantsError();
+    showStats(state.plants);
+    showStockAlert(state.plants);
+    applyFilters()
+}
 
 
 

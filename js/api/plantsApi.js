@@ -55,12 +55,12 @@ export const filterPlants = async (search = "" , category = "All" , sortBy = "na
     const params = new URLSearchParams();
 
     if(search){
-        params.set("q" , search)
+        params.set("name_like" , search)
     }
 
-    if(type !== All){
+    if(category !== "All"){
 
-        params.set("type" , category)
+        params.set("category" , category)
 
     }
 
@@ -69,10 +69,10 @@ export const filterPlants = async (search = "" , category = "All" , sortBy = "na
         params.set("_order" , order)
     }
 
-    const response = await fetch(`http://localhost:3000/plants/${params}`)
+    const response = await fetch(`http://localhost:3000/plants?${params}`)
 
     if(!response.ok){
-         throw new Error("Error while Creating Plant");
+         throw new Error("Error while fetching Plant");
         }
         
         return await response.json();

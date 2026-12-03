@@ -9,8 +9,8 @@ export const showStats =(plants)=>{
     const totalUnits = plants.reduce((sum , plant)=> sum + plant.quantity, 0)
     const incomeValue = plants.reduce((sum , plant) => sum + plant.quantity * plant.price , 0)
 
-    document.querySelector("#totalPlants").textContent = totalPlants
-    document.querySelector("#plantReference").textContent = totalRefrence;
+    document.querySelector("#totalPlants").textContent = totalPlants.toLocaleString()
+    document.querySelector("#plantReference").textContent = totalRefrence.toLocaleString();
     document.querySelector("#totalUnits").textContent = totalUnits.toLocaleString();
     document.querySelector("#incomeValue").textContent = `${incomeValue.toLocaleString()}`;
 
@@ -220,3 +220,19 @@ export const setFormMode = (mode) => {
   document.querySelector("#form-title").textContent = mode === "edit" ? "Edit plant" : "Add plant";
   document.querySelector("#form-submit").textContent = mode === "edit" ? "Save changes" : "Save plant";
 };
+
+
+// fill the categoryOptions
+
+export const fillCategoryOptions = (plants , selected) =>{
+  const select = document.querySelector("#categorySelect");
+
+  const categories = [...new Set(plants.map((p) => p.category))]
+
+  select.innerHTML =
+    `<option value="All">All categories</option>` +
+    categories.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+  select.value = selected;
+
+}

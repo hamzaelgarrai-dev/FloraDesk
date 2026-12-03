@@ -102,12 +102,7 @@
         ><svg class="i !size-5 text-ac"><use href="#leaf" /></svg>FloraDesk</a
       >
       
-      <span class="flex-1"></span>
-      <img
-        class="size-9 rounded-full object-cover"
-        src="./assets/images/avatar.jpg"
-        alt="Hamza"
-      />
+      
     </header>
 
     <!-- Main dashboard content -->
@@ -181,205 +176,86 @@
 </section>
 
       <!-- Plant inventory and side information -->
-      <section id="inv" class="grid items-start gap-6 lg:grid-cols-[1fr_360px]">
-        <div class="panel">
-          <div class="mb-5 flex flex-wrap items-center gap-2">
-            <h2 class="mr-auto text-lg font-medium leading-6">
-              Plant inventory
-            </h2>
-            <label class="search w-full bg-bg sm:w-[200px]"
-              ><svg class="i"><use href="#search" /></svg
-              ><input
-                placeholder="Search"
-                aria-label="Search inventory"
-                class="w-full bg-transparent text-tx outline-none"
-            /></label>
-            <select aria-label="Category" class="field">
-              <option>All categories</option>
-              <option>Indoor plant</option>
-              <option>Succulent</option>
-              <option>Flowering plant</option>
-            </select>
-            <select aria-label="Sort by" class="field">
-              <option>Sort by</option>
-              <option>Name</option>
-              <option>Units</option>
-              <option>Price</option>
-            </select>
-            <button
-              data-open-form
-              class="inline-flex h-9 items-center gap-2 rounded-lg bg-ac px-4 font-medium text-acfg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac"
-            >
-              <svg class="i"><use href="#plus" /></svg>Add plant
-            </button>
-          </div>
+      <section id="inv" class="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
 
-          <!--grid container of the plants cards-->
+  <!-- Plant inventory -->
+  <div class="panel">
 
-          <!-- <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            
-            <article
-              class="grid gap-3 rounded-2xl border border-line bg-bg p-2"
-            >
-              <img
-                src="./assets/images/monstera.jpg"
-                alt="Monstera Deliciosa"
-                class="block aspect-[2.1] w-full rounded-lg object-cover"
-              />
-              <div class="grid gap-1 px-2">
-                <div
-                  class="flex items-center justify-between text-[15px] font-medium"
-                >
-                  Monstera Deliciosa<svg class="i text-tx3">
-                    <use href="#heart" />
-                  </svg>
-                </div>
-                <div class="text-[13px] text-tx3">Indoor plant</div>
-                <div
-                  class="mt-2 flex items-center justify-between font-medium text-bad"
-                >
-                  <span class="flex items-center gap-2"
-                    ><svg class="i"><use href="#box" /></svg>2 units,
-                    critical</span
-                  ><b
-                    class="bg-tag py-0.5 pl-4 pr-2 font-medium text-tx [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]"
-                    >48 DH</b
-                  >
-                </div>
-              </div>
-              <button class="ghost">
-                View details <svg class="i"><use href="#arr" /></svg>
-              </button>
-            </article>
+    <!-- Row 1: title + main action -->
+    <div class="flex items-center justify-between gap-4">
+      <h2 class="text-lg font-medium leading-6">Plant inventory</h2>
+      <button
+        data-open-form
+        class="inline-flex h-9 items-center gap-2 rounded-lg bg-ac px-4 font-medium text-acfg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac"
+      >
+        <svg class="i"><use href="#plus" /></svg>Add plant
+      </button>
+    </div>
 
-            <article
-              class="grid gap-3 rounded-2xl border border-line bg-bg p-2"
-            >
-              <img
-                src="./assets/images/aloe-vera.jpg"
-                alt="Aloe Vera"
-                class="block aspect-[2.1] w-full rounded-lg object-cover"
-              />
-              <div class="grid gap-1 px-2">
-                <div
-                  class="flex items-center justify-between text-[15px] font-medium"
-                >
-                  Aloe Vera<svg class="i text-tx3"><use href="#heart" /></svg>
-                </div>
-                <div class="text-[13px] text-tx3">Succulent</div>
-                <div class="mt-2 flex items-center justify-between text-tx2">
-                  <span class="flex items-center gap-2"
-                    ><svg class="i"><use href="#box" /></svg>24 units</span
-                  ><b
-                    class="bg-tag py-0.5 pl-4 pr-2 font-medium text-tx [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]"
-                    >18 DH</b
-                  >
-                </div>
-              </div>
-              <button class="ghost">
-                View details <svg class="i"><use href="#arr" /></svg>
-              </button>
-            </article>
+    <!-- Row 2: search + filters -->
+    <div class="mb-5 mt-4 flex flex-wrap gap-2">
+      <label class="search min-w-[200px] flex-1 bg-card">
+        <svg class="i"><use href="#search" /></svg>
+        <input
+          id="searchInput"
+          placeholder="Search by name"
+          aria-label="Search plants"
+          class="w-full bg-transparent text-tx outline-none"
+        />
+      </label>
 
-            <article
-              class="grid gap-3 rounded-2xl border border-line bg-bg p-2"
-            >
-              <img
-                src="./assets/images/boston-fern.jpg"
-                alt="Boston Fern"
-                class="block aspect-[2.1] w-full rounded-lg object-cover"
-              />
-              <div class="grid gap-1 px-2">
-                <div
-                  class="flex items-center justify-between text-[15px] font-medium"
-                >
-                  Boston Fern<svg class="i text-tx3"><use href="#heart" /></svg>
-                </div>
-                <div class="text-[13px] text-tx3">Indoor plant</div>
-                <div class="mt-2 flex items-center justify-between text-tx2">
-                  <span class="flex items-center gap-2"
-                    ><svg class="i"><use href="#box" /></svg>32 units</span
-                  ><b
-                    class="bg-tag py-0.5 pl-4 pr-2 font-medium text-tx [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]"
-                    >22 DH</b
-                  >
-                </div>
-              </div>
-              <button class="ghost">
-                View details <svg class="i"><use href="#arr" /></svg>
-              </button>
-            </article>
+      <select id="categorySelect" aria-label="Category" class="field">
+        <option value="All">All categories</option>
+      </select>
 
-            <article
-              class="grid gap-3 rounded-2xl border border-line bg-bg p-2"
-            >
-              <img
-                src="./assets/images/hydrangea.jpg"
-                alt="Hydrangea"
-                class="block aspect-[2.1] w-full rounded-lg object-cover"
-              />
-              <div class="grid gap-1 px-2">
-                <div
-                  class="flex items-center justify-between text-[15px] font-medium"
-                >
-                  Hydrangea<svg class="i text-tx3"><use href="#heart" /></svg>
-                </div>
-                <div class="text-[13px] text-tx3">Flowering plant</div>
-                <div class="mt-2 flex items-center justify-between text-tx2">
-                  <span class="flex items-center gap-2"
-                    ><svg class="i"><use href="#box" /></svg>18 units</span
-                  ><b
-                    class="bg-tag py-0.5 pl-4 pr-2 font-medium text-tx [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]"
-                    >35 DH</b
-                  >
-                </div>
-              </div>
-              <button class="ghost">
-                View details <svg class="i"><use href="#arr" /></svg>
-              </button>
-            </article>
-          </div> -->
+      <select id="sortSelect" aria-label="Sort by" class="field">
+        <option value="">Sort by</option>
+        <option value="name-asc">Name A to Z</option>
+        <option value="name-desc">Name Z to A</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="price-desc">Price, high to low</option>
+        <option value="quantity-asc">Stock, low to high</option>
+        <option value="quantity-desc">Stock, high to low</option>
+      </select>
+    </div>
 
-          <div
-            id="plants"
-            class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-          ></div>
-          <p id="plant-error-message" class="hidden px-4 py-3 text-[#e0805e]"></p>
-        </div>
+    <!-- Cards are drawn here by JavaScript -->
+    <div id="plants" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+    <p id="plant-error-message" class="mt-4 hidden rounded-lg border border-[#e0805e]/30 bg-[#e0805e]/10 px-4 py-3 text-[#e0805e]"></p>
+  </div>
 
-        <aside class="grid gap-6">
-          <div class="panel">
-  <h2 class="flex items-center gap-2 text-lg font-medium leading-6">
-    <svg class="i text-bad"><use href="#warn" /></svg>Stock alert
-  </h2>
+  <aside class="grid gap-6">
 
-  <p id="alert-text" class="text-tx2"></p>
+    <!-- Stock alert: shows the 3 most urgent plants -->
+    <div class="panel">
+      <h2 class="flex items-center gap-2 text-lg font-medium leading-6">
+        <svg class="i text-bad"><use href="#warn" /></svg>Stock alert
+      </h2>
+      <p id="alert-text" class="text-tx2"></p>
 
-  <div id="alert-list" class="mt-4 grid max-h-64 gap-3 overflow-y-auto"></div>
+      <div id="alert-list" class="mt-4 grid gap-3"></div>
+    </div>
 
-  <button class="ghost mt-4">
-    View details <svg class="i"><use href="#arr" /></svg>
-  </button>
-</div>
-          <div class="panel">
-            <h2 class="mb-4 text-lg font-medium leading-6">Quick actions</h2>
-            <div class="grid grid-cols-2 gap-2">
-              <button data-open-form class="ghost !justify-start px-3">
-                <svg class="i"><use href="#plus" /></svg>Add plant
-              </button>
-              <button class="ghost !justify-start px-3">
-                <svg class="i"><use href="#bars" /></svg>Analytics
-              </button>
-              <button class="ghost !justify-start px-3">
-                <svg class="i"><use href="#cloud" /></svg>Weather
-              </button>
-              <button class="ghost !justify-start px-3">
-                <svg class="i"><use href="#dl" /></svg>Export CSV
-              </button>
-            </div>
-          </div>
-        </aside>
-      </section>
+    <!-- Quick actions -->
+    <div class="panel">
+      <h2 class="mb-4 text-lg font-medium leading-6">Quick actions</h2>
+      <div class="grid grid-cols-2 gap-2">
+        <button data-open-form class="ghost !justify-start px-3">
+          <svg class="i"><use href="#plus" /></svg>Add plant
+        </button>
+        <button class="ghost !justify-start px-3">
+          <svg class="i"><use href="#bars" /></svg>Analytics
+        </button>
+        <button class="ghost !justify-start px-3">
+          <svg class="i"><use href="#cloud" /></svg>Weather
+        </button>
+        <button class="ghost !justify-start px-3">
+          <svg class="i"><use href="#dl" /></svg>Export CSV
+        </button>
+      </div>
+    </div>
+  </aside>
+</section>
 
       <!-- Upcoming watering and gardening tip -->
       <section class="grid gap-4 lg:grid-cols-2">
