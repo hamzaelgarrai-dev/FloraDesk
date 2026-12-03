@@ -655,6 +655,10 @@ video {
   padding-bottom: 1.25rem;
 }
 
+.fixed {
+  position: fixed;
+}
+
 .absolute {
   position: absolute;
 }
@@ -702,6 +706,14 @@ video {
 
 .mt-4 {
   margin-top: 1rem;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
 }
 
 .block {
@@ -760,6 +772,14 @@ video {
   height: 2.25rem;
 }
 
+.h-\[420px\] {
+  height: 420px;
+}
+
+.min-h-0 {
+  min-height: 0px;
+}
+
 .w-full {
   width: 100%;
 }
@@ -784,6 +804,10 @@ video {
   flex: 1 1 0%;
 }
 
+.shrink-0 {
+  flex-shrink: 0;
+}
+
 .grid-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -798,6 +822,10 @@ video {
 
 .grid-rows-2 {
   grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.flex-col {
+  flex-direction: column;
 }
 
 .flex-wrap {
@@ -863,6 +891,10 @@ video {
 
 .gap-y-1 {
   row-gap: 0.25rem;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
 }
 
 .rounded-2xl {
@@ -947,6 +979,10 @@ video {
 .bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-raised {
+  background-color: var(--raised);
 }
 
 .object-cover {
@@ -1204,6 +1240,14 @@ video {
   clip-path: polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%);
 }
 
+.\[scrollbar-color\:var\(--tx3\)_transparent\] {
+  scrollbar-color: var(--tx3) transparent;
+}
+
+.\[scrollbar-width\:thin\] {
+  scrollbar-width: thin;
+}
+
 :root {
   --bg: #f7f4ee;
   --card: #fdfbf7;
@@ -1243,6 +1287,11 @@ html {
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 
+.hover\:brightness-95:hover {
+  --tw-brightness: brightness(.95);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
 .focus\:border-\[\#3f7a2e\]:focus {
   --tw-border-opacity: 1;
   border-color: rgb(63 122 46 / var(--tw-border-opacity, 1));
@@ -1262,6 +1311,10 @@ html {
 
 .focus-visible\:outline-ac:focus-visible {
   outline-color: var(--ac);
+}
+
+.disabled\:opacity-60:disabled {
+  opacity: 0.6;
 }
 
 .aria-\[invalid\=true\]\:border-\[\#b84a2a\][aria-invalid="true"] {

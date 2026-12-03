@@ -1,8 +1,60 @@
 import { getPlantsData , createPlant, deletePlant, updatePlant, filterPlants} from "./api/plantsApi.js";
-import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions} from "./ui/ui.js";
+import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions, showCity} from "./ui/ui.js";
 import { state } from "./state.js";
-import { getWeatherData } from "./api/weatherApi.js";
+import { findPlace, getWeatherData } from "./api/weatherApi.js";
 import { validatePlant , plantNameExists } from "./utils/validation.js";
+
+
+
+
+const cityForm = document.querySelector("#city-form");
+const cityInput = document.querySelector("#city-input");
+const citySubmit = document.querySelector("#city-submit");
+
+
+const loadWeather = async (placeId , name)=>{
+  try {
+
+    const weather = await getWeatherData(placeId);
+
+    state.weather = weather;
+    state.city = placeId;
+    state.cityName = name;
+    hideWeatherError();
+    showCity(name);
+    showWeather(weather);
+    
+  } catch (error) {
+    console.error(error);
+    showWeatherError(error.message);
+  }
+}
+
+
+
+cityForm.addEventListener("submit" , async (e)=>{
+  e.preventDefault();
+  const text = cityInput.value.trim();
+  if(!text){
+    return
+  }
+
+  citySubmit.disabled = true;
+  citySubmit.textContent = "searching ...";
+  try {
+
+    const place = await findPlace(text);
+    await loadWeather(place.place_id ,`${place.name}, ${place.country}` )
+    cityInput.value = "";
+    
+  } catch (error) {
+    console.error(error);
+    showWeatherError(error.message);
+  }finally {
+    citySubmit.disabled = false;
+    citySubmit.textContent = "Search";
+  }
+})
 
 
 const dialog = document.querySelector("#plant-dialog");
@@ -185,16 +237,7 @@ const main = async()=>{
         showPlantsError(error.message);
     }
 
-    try {
-
-        state.weather = await getWeatherData();
-        hideWeatherError();
-        showWeather(state.weather)
-        
-    } catch (error) {
-        console.log(error)
-        showWeatherError(error.message)
-    }
+    await loadWeather(state.city, state.cityName);
 
 }
 main();

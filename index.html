@@ -125,29 +125,51 @@
           ></a>
         </div>
         <aside
-          aria-label="Weather in Safi"
-          class="grid w-full grid-cols-[auto_1fr] items-center gap-x-6 gap-y-1 rounded-2xl border border-line bg-card px-5 py-4 lg:w-auto lg:min-w-[340px]"
-        >
-        <p id="weather-error-message" class="hidden px-4 py-3 text-[#e0805e]"></p>
-          <div class="col-span-2 flex items-center gap-2 text-tx2">
-            <svg class="i"><use href="#pin" /></svg>
-          </div>
-          <div>
-            <b id="weather-temp" class="text-[32px] font-medium leading-none"></b>
-            <div id="weather-summary" class="mt-1 text-tx2"></div>
-          </div>
-          <div class="grid gap-1 text-tx2">
-            <span class="flex items-center gap-2"
-              ><svg class="i"><use href="#wind" /></svg><span id="weather-wind"></span></span
-            >
-            <span class="flex items-center gap-2"
-              ><svg class="i"><use href="#drop" /></svg><span id="weather-rain"></span></span
-            >
-          </div>
-          <div id="weather-note" class="col-span-2 mt-2 border-t border-line pt-3 text-tx2">
-        
-          </div>
-        </aside>
+  aria-label="Weather"
+  class="grid w-full grid-cols-[auto_1fr] items-center gap-x-6 gap-y-1 rounded-2xl border border-line bg-card px-5 py-4 lg:w-auto lg:min-w-[340px]"
+>
+  <!-- City search -->
+  <form id="city-form" class="col-span-2 mb-2 flex gap-2">
+    <label class="search flex-1 bg-bg">
+      <svg class="i"><use href="#pin" /></svg>
+      <input
+        id="city-input"
+        placeholder="Search a city"
+        aria-label="City"
+        class="w-full bg-transparent text-tx outline-none"
+      />
+    </label>
+    <button
+      id="city-submit"
+      type="submit"
+      class="h-9 rounded-lg border border-line bg-raised px-3 font-medium text-tx transition hover:brightness-95 disabled:opacity-60"
+    >
+      Search
+    </button>
+  </form>
+
+  <!-- Error (hidden until something fails) -->
+  <p id="weather-error-message" class="col-span-2 mb-1 hidden text-[#e0805e]"></p>
+
+  <!-- Name of the city being shown -->
+  <p id="weather-city" class="col-span-2 mb-1 font-medium text-tx"></p>
+
+  <div>
+    <b id="weather-temp" class="text-[32px] font-medium leading-none"></b>
+    <div id="weather-summary" class="mt-1 text-tx2"></div>
+  </div>
+
+  <div class="grid gap-1 text-tx2">
+    <span class="flex items-center gap-2">
+      <svg class="i"><use href="#wind" /></svg><span id="weather-wind"></span>
+    </span>
+    <span class="flex items-center gap-2">
+      <svg class="i"><use href="#drop" /></svg><span id="weather-rain"></span>
+    </span>
+  </div>
+
+  <div id="weather-note" class="col-span-2 mt-2 border-t border-line pt-3 text-tx2"></div>
+</aside>
       </section>
 
       <!-- Inventory statistics -->
@@ -219,42 +241,49 @@
       </select>
     </div>
 
+
     <!-- Cards are drawn here by JavaScript -->
     <div id="plants" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
     <p id="plant-error-message" class="mt-4 hidden rounded-lg border border-[#e0805e]/30 bg-[#e0805e]/10 px-4 py-3 text-[#e0805e]"></p>
+    
   </div>
+
+    
 
   <aside class="grid gap-6">
 
-    <!-- Stock alert: shows the 3 most urgent plants -->
-    <div class="panel">
-      <h2 class="flex items-center gap-2 text-lg font-medium leading-6">
-        <svg class="i text-bad"><use href="#warn" /></svg>Stock alert
-      </h2>
-      <p id="alert-text" class="text-tx2"></p>
+  <!-- Stock alert: fixed height, the list scrolls inside -->
+  <div class="panel flex h-[420px] flex-col">
+    <h2 class="flex shrink-0 items-center gap-2 text-lg font-medium leading-6">
+      <svg class="i text-bad"><use href="#warn" /></svg>Stock alert
+    </h2>
+    <p id="alert-text" class="shrink-0 text-tx2"></p>
 
-      <div id="alert-list" class="mt-4 grid gap-3"></div>
-    </div>
+    <div
+      id="alert-list"
+      class="mt-4 grid min-h-0 flex-1 content-start gap-3 overflow-y-auto pr-2 [scrollbar-color:var(--tx3)_transparent] [scrollbar-width:thin]"
+    ></div>
+  </div>
 
-    <!-- Quick actions -->
-    <div class="panel">
-      <h2 class="mb-4 text-lg font-medium leading-6">Quick actions</h2>
-      <div class="grid grid-cols-2 gap-2">
-        <button data-open-form class="ghost !justify-start px-3">
-          <svg class="i"><use href="#plus" /></svg>Add plant
-        </button>
-        <button class="ghost !justify-start px-3">
-          <svg class="i"><use href="#bars" /></svg>Analytics
-        </button>
-        <button class="ghost !justify-start px-3">
-          <svg class="i"><use href="#cloud" /></svg>Weather
-        </button>
-        <button class="ghost !justify-start px-3">
-          <svg class="i"><use href="#dl" /></svg>Export CSV
-        </button>
-      </div>
+  <!-- Quick actions -->
+  <div class="panel">
+    <h2 class="mb-4 text-lg font-medium leading-6">Quick actions</h2>
+    <div class="grid grid-cols-2 gap-2">
+      <button data-open-form class="ghost !justify-start px-3">
+        <svg class="i"><use href="#plus" /></svg>Add plant
+      </button>
+      <button class="ghost !justify-start px-3">
+        <svg class="i"><use href="#bars" /></svg>Analytics
+      </button>
+      <button class="ghost !justify-start px-3">
+        <svg class="i"><use href="#cloud" /></svg>Weather
+      </button>
+      <button class="ghost !justify-start px-3">
+        <svg class="i"><use href="#dl" /></svg>Export CSV
+      </button>
     </div>
-  </aside>
+  </div>
+</aside>
 </section>
 
       <!-- Upcoming watering and gardening tip -->

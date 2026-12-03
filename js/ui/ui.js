@@ -1,3 +1,4 @@
+
 const LOW_STOCK = 5;
 
 //STATS
@@ -130,6 +131,10 @@ export const showWeather =(data)=>{
 
 }
 
+// showing the selected city
+export const showCity = (name) => {
+  document.querySelector("#weather-city").textContent = name;
+};
 
 // showing plants error
 
@@ -149,6 +154,8 @@ export const showWeatherError = (message)=>{
     weatherErrorMessage.classList.remove("hidden");
 
 }
+
+
 
 // hiding plants error
 export const hidePlantsError = () => {

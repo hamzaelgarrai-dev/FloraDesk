@@ -78,17 +78,6 @@
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-008",
-      "name": "Sauge Officinale",
-      "scientificName": "Salvia officinalis",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 0,
-      "price": 30,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
-    },
-    {
       "id": "plt-009",
       "name": "Persil Plat",
       "scientificName": "Petroselinum crispum",
@@ -1286,17 +1275,6 @@
       "quantity": 54,
       "price": 216,
       "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-119",
-      "name": "Pétunia Retombant",
-      "scientificName": "Petunia hybrida",
-      "category": "Plante ornementale",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 50,
-      "price": 81,
-      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
     }
   ]
 }
