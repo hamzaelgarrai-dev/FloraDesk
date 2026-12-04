@@ -1,18 +1,19 @@
 import { getPlantsData , createPlant, deletePlant, updatePlant, filterPlants} from "./api/plantsApi.js";
-import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions, showCity} from "./ui/ui.js";
+import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions, showCity, showPagination} from "./ui/ui.js";
 import { state } from "./state.js";
 import { findPlace, getWeatherData } from "./api/weatherApi.js";
 import { validatePlant , plantNameExists  } from "./utils/validation.js";
 import { saveCity , getSavedCity} from "./utils/storage.js";
 
 
-saveCity
+
 
 const cityForm = document.querySelector("#city-form");
 const cityInput = document.querySelector("#city-input");
 const citySubmit = document.querySelector("#city-submit");
 
 
+// loading weather function
 const loadWeather = async (placeId , name)=>{
   try {
 
@@ -33,7 +34,7 @@ const loadWeather = async (placeId , name)=>{
 }
 
 
-
+// changing the weater by city
 cityForm.addEventListener("submit" , async (e)=>{
   e.preventDefault();
   const text = cityInput.value.trim();
@@ -123,7 +124,7 @@ form.addEventListener("submit" , async (e)=>{
       const updated = await updatePlant(state.editingId, data);
       state.plants = state.plants.map((p) => (p.id === updated.id ? updated : p));
     } else {
-
+      data.id = crypto.randomUUID(); 
       const created = await createPlant(data);
       state.plants.push(created);
     }
@@ -139,7 +140,46 @@ form.addEventListener("submit" , async (e)=>{
 
 })
 
+
 // edit and delete handling
+
+const deleteDialog = document.querySelector("#delete-dialog");
+const deleteMessage = document.querySelector("#delete-message");
+const deleteError = document.querySelector("#delete-error");
+const deleteConfirm = document.querySelector("#delete-confirm");
+
+let deletingPlant = null;
+
+document.querySelector("#delete-cancel").addEventListener("click", () => deleteDialog.close());
+
+deleteDialog.addEventListener("close", () => {
+  deletingPlant = null;
+});
+
+deleteConfirm.addEventListener("click", async () => {
+  if (!deletingPlant) return;
+
+  const id = deletingPlant.id; 
+
+  deleteConfirm.disabled = true;
+  deleteConfirm.textContent = "Deleting...";
+
+  try {
+    await deletePlant(id);
+    state.plants = state.plants.filter((p) => String(p.id) !== String(id));
+    refresh();
+    deleteDialog.close();
+  } catch (error) {
+    console.error(error);
+    deleteError.textContent = error.message; 
+    deleteError.classList.remove("hidden");
+  } finally {
+    deleteConfirm.disabled = false;
+    deleteConfirm.textContent = "Delete";
+  }
+});
+
+
 
 plantsContainer.addEventListener("click", async (e) => {
   const button = e.target.closest("button[data-action]");
@@ -160,20 +200,10 @@ plantsContainer.addEventListener("click", async (e) => {
   }
 
   if (button.dataset.action === "delete") {
-    console.log("Delete plant", id);   
-
-    if(!confirm(`Delete ${plant.name} ?`)){
-        return;
-    }
-
-    try {
-        await deletePlant(id);
-        state.plants = state.plants.filter((plant)=>plant.id !== id);
-        refresh();
-    } catch (error) {
-        console.error(error)
-        show
-    }
+    deletingPlant = plant;
+    deleteMessage.textContent = `"${plant.name}" will be removed from your inventory. This can't be undone.`;
+    deleteError.classList.add("hidden");
+    deleteDialog.showModal();
   }
 });
 
@@ -183,49 +213,79 @@ const categorySelect = document.querySelector("#categorySelect");
 const sortSelect = document.querySelector("#sortSelect");
 
 // charge the plants that match the filter
-const applyFilters = async () => {
+const PAGE_SIZE = 8;
+const loadVisiblePlants = async () => {
   try {
     const [sortBy, order] = state.sortBy.split("-"); 
-    const plants = await filterPlants(state.search, state.category, sortBy, order);
+
+    const {plants , total} = await filterPlants(state.search, state.category, sortBy, order, state.page, PAGE_SIZE);
+
+    state.totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (state.page > state.totalPages) {
+      state.page = state.totalPages;
+      await loadVisiblePlants();
+      return;
+    }
     showPlants(plants);   
+    showPagination(state.page, state.totalPages);
   } catch (error) {
     console.error(error);
     showPlantsError(error.message);
   }
 };
 
+
+document.querySelector("#prev-page").addEventListener("click", () => {
+  state.page--;
+  loadVisiblePlants();
+  document.querySelector("#plants").scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelector("#next-page").addEventListener("click", () => {
+  state.page++;
+  loadVisiblePlants();
+  document.querySelector("#plants").scrollIntoView({ behavior: "smooth" });
+});
+
+
+
+//handling searchin for a plant
 let timer;
 searchInput.addEventListener("input", () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
     state.search = searchInput.value.trim();
-    applyFilters();
+    state.page = 1; 
+    loadVisiblePlants();
   }, 300);
 });
 
+// handling selecting a new category
 categorySelect.addEventListener("change", () => {
   state.category = categorySelect.value;
-  applyFilters();
+  state.page = 1; 
+  loadVisiblePlants();
 });
 
+// handling the sort
 sortSelect.addEventListener("change", () => {
   state.sortBy = sortSelect.value;
-  applyFilters();
+  state.page = 1; 
+  loadVisiblePlants();
 });
 
 
 // refresh function helper
 const refresh = ()=>{
-    if (state.category !== "All" && !state.plants.some((p) => p.category === state.category)) {
-    state.category = "All";
-  }
+ 
 
     fillCategoryOptions(state.plants, state.category);
     hidePlantsError();
     showStats(state.plants);
     showStockAlert(state.plants);
-    applyFilters()
+    loadVisiblePlants()
 }
+
 
 
 
@@ -288,6 +348,13 @@ const refresh = ()=>{
 
 // }
 
+// const maxPrice = ()=>{
+
+//   const maxp = state.plants.reduce((max , plant) => plant.price > max.price ? plant : max)
+
+//   return maxp
+// }
+
 
 
 
@@ -296,9 +363,10 @@ const main = async()=>{
     try {
         
         state.plants = await getPlantsData();
-        console.log(state.plants);
 
-      //  console.log(onlyCPlants());
+
+       //console.log(maxPrice());
+      // console.log(onlyCPlants());
       // console.table(fn1());
       // console.log(fn2())
       // console.log(fn3())

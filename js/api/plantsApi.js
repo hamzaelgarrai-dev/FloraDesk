@@ -1,3 +1,4 @@
+
 export const getPlantsData = async () =>{
 
     const response = await fetch("http://localhost:3000/plants");
@@ -50,7 +51,7 @@ export const deletePlant = async (id) =>{
         }
 }
 
-export const filterPlants = async (search = "" , category = "All" , sortBy = "name" , order = "asc") =>{
+export const filterPlants = async (search = "" , category = "All" , sortBy = "name" , order = "asc", page = 1, limit = 8) =>{
 
     const params = new URLSearchParams();
 
@@ -69,11 +70,15 @@ export const filterPlants = async (search = "" , category = "All" , sortBy = "na
         params.set("_order" , order)
     }
 
+    params.set("_page", page); 
+    params.set("_limit", limit);
     const response = await fetch(`http://localhost:3000/plants?${params}`)
 
     if(!response.ok){
          throw new Error("Error while fetching Plant");
         }
         
-        return await response.json();
+        const plants = await response.json();
+        const total = Number(response.headers.get("X-Total-Count")) || plants.length;
+        return {plants , total}
 }

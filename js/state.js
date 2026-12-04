@@ -6,6 +6,8 @@ export const state = {
     cityName: "Safi, Morocco",
     search : "",
     category : "All",
-    sortBy : ""
+    sortBy : "",
+    page: 1,        
+    totalPages: 1,
 
 }

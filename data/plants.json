@@ -29,20 +29,9 @@
       "category": "Aromatique",
       "exposition": "Plein soleil",
       "watering": "Fréquent",
-      "quantity": 23,
+      "quantity": 25,
       "price": 20,
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-004",
-      "name": "Basilic Pourpre",
-      "scientificName": "Ocimum basilicum purpurascens",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
-      "watering": "Fréquent",
-      "quantity": 7,
-      "price": 18,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
       "id": "plt-005",
@@ -96,7 +85,7 @@
       "exposition": "Mi-ombre",
       "watering": "Modéré",
       "quantity": 7,
-      "price": 14.5,
+      "price": 15,
       "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     },
     {

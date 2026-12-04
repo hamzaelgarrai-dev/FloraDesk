@@ -1,11 +1,53 @@
 
 const LOW_STOCK = 5;
 
-//STATS
 
+
+
+// showing weather stats 
+
+export const showWeather =(data)=>{
+
+    const current = data.current;
+
+    document.querySelector("#weather-temp").textContent = `${Math.round(current.temperature)}°C`;
+    document.querySelector("#weather-summary").textContent = current.summary;
+    document.querySelector("#weather-wind").textContent = `${current.wind.speed} km/h wind`;
+    document.querySelector("#weather-rain").textContent = `${current.precipitation.total} mm rain`;
+
+    document.querySelector("#weather-note").textContent =
+    current.precipitation.total === 0
+      ? "Good conditions for watering"
+      : "Rain now, you can skip watering";
+
+}
+
+
+// showing weather error
+
+export const showWeatherError = (message)=>{
+    const weatherErrorMessage = document.querySelector("#weather-error-message")
+    weatherErrorMessage.textContent = message;
+    weatherErrorMessage.classList.remove("hidden");
+
+}
+
+// hiding weather error
+export const hideWeatherError = () => {
+  document.querySelector("#weather-error-message").classList.add("hidden");
+};
+
+// showing the selected city
+export const showCity = (name) => {
+  document.querySelector("#weather-city").textContent = name;
+};
+
+
+
+//STATS
 export const showStats =(plants)=>{
 
-    const totalRefrence = new Set(plants.map(plant =>plant.category)).size
+    const totalRefrence = new Set(plants.map(plant =>plant.category)).size;
     const totalPlants = plants.length;
     const totalUnits = plants.reduce((sum , plant)=> sum + plant.quantity, 0)
     const incomeValue = plants.reduce((sum , plant) => sum + plant.quantity * plant.price , 0)
@@ -48,7 +90,7 @@ export const showPlants =(plants)=>{
                   class="flex items-center justify-between text-[15px] font-medium"
                 >
                   ${plant.name}
-                  
+
                 </div>
                 <div class="text-[13px] text-tx3">Indoor plant</div>
                 <div
@@ -76,6 +118,39 @@ export const showPlants =(plants)=>{
 
 
     
+}
+
+
+
+// showing plants error
+
+export const showPlantsError =(message)=>{
+
+    const plantErrorMessage = document.querySelector("#plant-error-message");
+    plantErrorMessage.textContent = message;
+    plantErrorMessage.classList.remove("hidden")
+
+}
+
+
+// hiding plants error
+export const hidePlantsError = () => {
+  document.querySelector("#plant-error-message").classList.add("hidden");
+};
+
+// fill the categoryOptions
+
+export const fillCategoryOptions = (plants , selected) =>{
+  const select = document.querySelector("#categorySelect");
+
+  const categories = [...new Set(plants.map((p) => p.category))]
+
+  select.innerHTML =
+    `<option value="All">All categories</option>` +
+    categories.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+  select.value = selected;
+
 }
 
 // showing stock alert panel
@@ -111,60 +186,6 @@ export const showStockAlert =(plants)=>{
     .join("");
 }
 
-
-// showing weather stats 
-
-export const showWeather =(data)=>{
-
-    const current = data.current;
-
-    document.querySelector("#weather-temp").textContent = `${Math.round(current.temperature)}°C`;
-    document.querySelector("#weather-summary").textContent = current.summary;
-    document.querySelector("#weather-wind").textContent = `${current.wind.speed} km/h wind`;
-    document.querySelector("#weather-rain").textContent = `${current.precipitation.total} mm rain`;
-
-    document.querySelector("#weather-note").textContent =
-    current.precipitation.total === 0
-      ? "Good conditions for watering"
-      : "Rain now, you can skip watering";
-
-}
-
-// showing the selected city
-export const showCity = (name) => {
-  document.querySelector("#weather-city").textContent = name;
-};
-
-// showing plants error
-
-export const showPlantsError =(message)=>{
-
-    const plantErrorMessage = document.querySelector("#plant-error-message");
-    plantErrorMessage.textContent = message;
-    plantErrorMessage.classList.remove("hidden")
-
-}
-
-// showing weather error
-
-export const showWeatherError = (message)=>{
-    const weatherErrorMessage = document.querySelector("#weather-error-message")
-    weatherErrorMessage.textContent = message;
-    weatherErrorMessage.classList.remove("hidden");
-
-}
-
-
-
-// hiding plants error
-export const hidePlantsError = () => {
-  document.querySelector("#plant-error-message").classList.add("hidden");
-};
-
-// hiding weather error
-export const hideWeatherError = () => {
-  document.querySelector("#weather-error-message").classList.add("hidden");
-};
 
 // showing form error
 
@@ -227,18 +248,11 @@ export const setFormMode = (mode) => {
   document.querySelector("#form-submit").textContent = mode === "edit" ? "Save changes" : "Save plant";
 };
 
+// showing  pagination 
 
-// fill the categoryOptions
-
-export const fillCategoryOptions = (plants , selected) =>{
-  const select = document.querySelector("#categorySelect");
-
-  const categories = [...new Set(plants.map((p) => p.category))]
-
-  select.innerHTML =
-    `<option value="All">All categories</option>` +
-    categories.map((c) => `<option value="${c}">${c}</option>`).join("");
-
-  select.value = selected;
-
-}
+export const showPagination = (page, totalPages) => {
+  document.querySelector("#page-info").textContent = `${page} / ${totalPages} `;
+  document.querySelector("#prev-page").disabled = page <= 1;
+  document.querySelector("#next-page").disabled = page >= totalPages;
+  document.querySelector("#pagination").classList.toggle("hidden", totalPages <= 1);
+};
