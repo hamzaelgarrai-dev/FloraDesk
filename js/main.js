@@ -2,10 +2,11 @@ import { getPlantsData , createPlant, deletePlant, updatePlant, filterPlants} fr
 import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions, showCity} from "./ui/ui.js";
 import { state } from "./state.js";
 import { findPlace, getWeatherData } from "./api/weatherApi.js";
-import { validatePlant , plantNameExists } from "./utils/validation.js";
+import { validatePlant , plantNameExists  } from "./utils/validation.js";
+import { saveCity , getSavedCity} from "./utils/storage.js";
 
 
-
+saveCity
 
 const cityForm = document.querySelector("#city-form");
 const cityInput = document.querySelector("#city-input");
@@ -23,6 +24,7 @@ const loadWeather = async (placeId , name)=>{
     hideWeatherError();
     showCity(name);
     showWeather(weather);
+    saveCity(placeId , name);
     
   } catch (error) {
     console.error(error);
@@ -42,6 +44,7 @@ cityForm.addEventListener("submit" , async (e)=>{
   citySubmit.disabled = true;
   citySubmit.textContent = "searching ...";
   try {
+
 
     const place = await findPlace(text);
     await loadWeather(place.place_id ,`${place.name}, ${place.country}` )
@@ -226,17 +229,91 @@ const refresh = ()=>{
 
 
 
+// const onlyCPlants = ()=>{
+
+//   const plantC = state.plants.filter((p)=>p.name.startsWith("C")).map((p)=>p.name);
+
+//   return plantC
+
+// }
+
+// const fn1 = ()=>{
+
+//   const plants = state.plants.filter((p)=> p.price > 20 && p.quantity > 0 )
+
+//   return plants
+// }
+
+
+// const fn2 = () =>{
+
+//   let result = {}
+
+//   for(let p of state.plants ){
+
+//     if(p.category in result){
+//       result[p.category]++;
+//     }else{
+//       result[p.category] = 1
+//     }
+
+    
+//   }
+
+//   return result
+
+// }
+// const fn3 = () =>{
+
+//   let result = {}
+
+//   for(let p of state.plants ){
+
+//     if(result[p.category])
+//       result[p.category].push(p);
+//     else
+//       result[p.category] = [p]
+    
+
+    
+//   }
+
+//   return result
+
+// }
+
+// const compteByCat = () =>{
+
+
+
+// }
+
+
+
+
 const main = async()=>{
     
     try {
         
         state.plants = await getPlantsData();
+        console.log(state.plants);
+
+      //  console.log(onlyCPlants());
+      // console.table(fn1());
+      // console.log(fn2())
+      // console.log(fn3())
+        
         refresh()
     } catch (error) {
         console.error(error)
         showPlantsError(error.message);
     }
 
+    const saved = getSavedCity();
+    if (saved) {
+      state.city = saved.placeId;
+      state.cityName = saved.name;
+    }
     await loadWeather(state.city, state.cityName);
 
 }

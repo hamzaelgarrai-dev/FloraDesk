@@ -47,9 +47,8 @@ export const showPlants =(plants)=>{
                 <div
                   class="flex items-center justify-between text-[15px] font-medium"
                 >
-                  ${plant.name}<svg class="i text-tx3">
-                    <use href="#heart" />
-                  </svg>
+                  ${plant.name}
+                  
                 </div>
                 <div class="text-[13px] text-tx3">Indoor plant</div>
                 <div
@@ -60,7 +59,7 @@ export const showPlants =(plants)=>{
                     ${plant.quantity} units${low ? ", critical" : ""}
                     </span><b
                     class="bg-tag py-0.5 pl-4 pr-2 font-medium text-tx [clip-path:polygon(8px_0,100%_0,100%_100%,8px_100%,0_50%)]"
-                    >${plant.price}</b
+                    >${plant.price}DH</b
                   >
                 </div>
               </div>
