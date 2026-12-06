@@ -1,5 +1,5 @@
 import { getPlantsData , createPlant, deletePlant, updatePlant, filterPlants} from "./api/plantsApi.js";
-import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions, showCity, showPagination} from "./ui/ui.js";
+import {  showPlants, showPlantsError, showStats, showStockAlert, showWeather, showWeatherError, showFormError, hideFormError , showFieldErrors , clearFieldErrors, clearFieldError, fillPlantForm, setFormMode, hideWeatherError, hidePlantsError, fillCategoryOptions, showCity, showPagination, showLoadingState, hideLoadingState} from "./ui/ui.js";
 import { state } from "./state.js";
 import { findPlace, getWeatherData } from "./api/weatherApi.js";
 import { validatePlant , plantNameExists  } from "./utils/validation.js";
@@ -15,6 +15,7 @@ const citySubmit = document.querySelector("#city-submit");
 
 // loading weather function
 const loadWeather = async (placeId , name)=>{
+  showLoadingState();
   try {
 
     const weather = await getWeatherData(placeId);
@@ -30,6 +31,8 @@ const loadWeather = async (placeId , name)=>{
   } catch (error) {
     console.error(error);
     showWeatherError(error.message);
+  }finally {
+    hideLoadingState();
   }
 }
 
@@ -44,6 +47,7 @@ cityForm.addEventListener("submit" , async (e)=>{
 
   citySubmit.disabled = true;
   citySubmit.textContent = "searching ...";
+  showLoadingState();
   try {
 
 
@@ -57,6 +61,7 @@ cityForm.addEventListener("submit" , async (e)=>{
   }finally {
     citySubmit.disabled = false;
     citySubmit.textContent = "Search";
+    hideLoadingState();
   }
 })
 
@@ -289,71 +294,7 @@ const refresh = ()=>{
 
 
 
-// const onlyCPlants = ()=>{
 
-//   const plantC = state.plants.filter((p)=>p.name.startsWith("C")).map((p)=>p.name);
-
-//   return plantC
-
-// }
-
-// const fn1 = ()=>{
-
-//   const plants = state.plants.filter((p)=> p.price > 20 && p.quantity > 0 )
-
-//   return plants
-// }
-
-
-// const fn2 = () =>{
-
-//   let result = {}
-
-//   for(let p of state.plants ){
-
-//     if(p.category in result){
-//       result[p.category]++;
-//     }else{
-//       result[p.category] = 1
-//     }
-
-    
-//   }
-
-//   return result
-
-// }
-// const fn3 = () =>{
-
-//   let result = {}
-
-//   for(let p of state.plants ){
-
-//     if(result[p.category])
-//       result[p.category].push(p);
-//     else
-//       result[p.category] = [p]
-    
-
-    
-//   }
-
-//   return result
-
-// }
-
-// const compteByCat = () =>{
-
-
-
-// }
-
-// const maxPrice = ()=>{
-
-//   const maxp = state.plants.reduce((max , plant) => plant.price > max.price ? plant : max)
-
-//   return maxp
-// }
 
 
 
@@ -364,13 +305,6 @@ const main = async()=>{
         
         state.plants = await getPlantsData();
 
-
-       //console.log(maxPrice());
-      // console.log(onlyCPlants());
-      // console.table(fn1());
-      // console.log(fn2())
-      // console.log(fn3())
-        
         refresh()
     } catch (error) {
         console.error(error)

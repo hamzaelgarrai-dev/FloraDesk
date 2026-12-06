@@ -29,9 +29,20 @@
       "category": "Aromatique",
       "exposition": "Plein soleil",
       "watering": "Fréquent",
-      "quantity": 25,
-      "price": 20,
+      "quantity": 23,
+      "price": 19,
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-004",
+      "name": "Basilic Pourpre",
+      "scientificName": "Ocimum basilicum purpurascens",
+      "category": "Aromatique",
+      "exposition": "Plein soleil",
+      "watering": "Fréquent",
+      "quantity": 1,
+      "price": 16,
+      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
       "id": "plt-005",
@@ -51,7 +62,7 @@
       "category": "Aromatique",
       "exposition": "Plein soleil",
       "watering": "Faible",
-      "quantity": 49,
+      "quantity": 50,
       "price": 35,
       "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     },
@@ -65,6 +76,17 @@
       "quantity": 63,
       "price": 29,
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-008",
+      "name": "Sauge Officinale",
+      "scientificName": "Salvia officinalis",
+      "category": "Aromatique",
+      "exposition": "Plein soleil",
+      "watering": "Faible",
+      "quantity": 0,
+      "price": 30,
+      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
       "id": "plt-009",
@@ -85,7 +107,7 @@
       "exposition": "Mi-ombre",
       "watering": "Modéré",
       "quantity": 7,
-      "price": 15,
+      "price": 14.5,
       "image": "https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
     },
     {
@@ -98,6 +120,17 @@
       "quantity": 19,
       "price": 19,
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-012",
+      "name": "Ciboulette Commune",
+      "scientificName": "Allium schoenoprasum",
+      "category": "Aromatique",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 4,
+      "price": 31,
+      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
       "id": "plt-013",
@@ -184,7 +217,7 @@
       "exposition": "Plein soleil",
       "watering": "Modéré",
       "quantity": 1,
-      "price": 35,
+      "price": 34.5,
       "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
     },
     {
@@ -469,7 +502,7 @@
       "category": "Plante d'intérieur",
       "exposition": "Lumière indirecte",
       "watering": "Modéré",
-      "quantity": 50,
+      "quantity": 48,
       "price": 113,
       "image": "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=600&q=80"
     },
@@ -491,7 +524,7 @@
       "category": "Plante d'intérieur",
       "exposition": "Mi-ombre",
       "watering": "Modéré",
-      "quantity": 11,
+      "quantity": 5,
       "price": 63,
       "image": "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80"
     },
@@ -1065,6 +1098,226 @@
       "watering": "Modéré",
       "quantity": 4,
       "price": 165.5,
+      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-101",
+      "name": "Jasmin Étoilé",
+      "scientificName": "Trachelospermum jasminoides",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 64,
+      "price": 30,
+      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-102",
+      "name": "Laurier Rose",
+      "scientificName": "Nerium oleander",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Faible",
+      "quantity": 44,
+      "price": 112,
+      "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-103",
+      "name": "Hibiscus Rose de Chine",
+      "scientificName": "Hibiscus rosa-sinensis",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Fréquent",
+      "quantity": 37,
+      "price": 34,
+      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-104",
+      "name": "Rosier Buisson Rouge",
+      "scientificName": "Rosa hybrida",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 0,
+      "price": 122,
+      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-105",
+      "name": "Rosier Grimpant Blanc",
+      "scientificName": "Rosa banksiae",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 62,
+      "price": 108.5,
+      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-106",
+      "name": "Géranium Lierre",
+      "scientificName": "Pelargonium peltatum",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 21,
+      "price": 44,
+      "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-107",
+      "name": "Géranium Zonal",
+      "scientificName": "Pelargonium zonale",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 21,
+      "price": 175,
+      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-108",
+      "name": "Lantana Camara",
+      "scientificName": "Lantana camara",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Faible",
+      "quantity": 0,
+      "price": 51,
+      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-109",
+      "name": "Oiseau de Paradis",
+      "scientificName": "Strelitzia reginae",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 52,
+      "price": 154,
+      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-110",
+      "name": "Hortensia Bleu",
+      "scientificName": "Hydrangea macrophylla",
+      "category": "Plante ornementale",
+      "exposition": "Mi-ombre",
+      "watering": "Fréquent",
+      "quantity": 58,
+      "price": 47.5,
+      "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-111",
+      "name": "Gardénia Jasminoïde",
+      "scientificName": "Gardenia jasminoides",
+      "category": "Plante ornementale",
+      "exposition": "Mi-ombre",
+      "watering": "Fréquent",
+      "quantity": 54,
+      "price": 166,
+      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-112",
+      "name": "Camélia du Japon",
+      "scientificName": "Camellia japonica",
+      "category": "Plante ornementale",
+      "exposition": "Mi-ombre",
+      "watering": "Modéré",
+      "quantity": 1,
+      "price": 62,
+      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-113",
+      "name": "Bambou Sacré",
+      "scientificName": "Nandina domestica",
+      "category": "Plante ornementale",
+      "exposition": "Mi-ombre",
+      "watering": "Modéré",
+      "quantity": 48,
+      "price": 151,
+      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-114",
+      "name": "Cycas Revoluta",
+      "scientificName": "Cycas revoluta",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Faible",
+      "quantity": 41,
+      "price": 72,
+      "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-115",
+      "name": "Yucca Gloriosa",
+      "scientificName": "Yucca gloriosa",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Faible",
+      "quantity": 22,
+      "price": 165.5,
+      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-116",
+      "name": "Plumbago du Cap",
+      "scientificName": "Plumbago auriculata",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 4,
+      "price": 138,
+      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-117",
+      "name": "Bignone Grimpante",
+      "scientificName": "Campsis radicans",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 19,
+      "price": 168,
+      "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-118",
+      "name": "Agapanthe Bleue",
+      "scientificName": "Agapanthus africanus",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 54,
+      "price": 216,
+      "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-119",
+      "name": "Pétunia Retombant",
+      "scientificName": "Petunia hybrida",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Fréquent",
+      "quantity": 50,
+      "price": 81,
+      "image": "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "plt-120",
+      "name": "Souci des Jardins",
+      "scientificName": "Calendula officinalis",
+      "category": "Plante ornementale",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 5,
+      "price": 109.5,
       "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
     }
   ]

@@ -1,38 +1,71 @@
-// ---------- Regex rules ----------
-
-const RULES = {
-
-  name: /^\p{L}[\p{L}\s'’-]{1,49}$/u,              
-  scientificName: /^[A-Z][a-z]+( [a-z-]+){1,3}$/,  
-  label: /^\p{L}[\p{L}\s'’-]{1,29}$/u,             
-  quantity: /^\d{1,5}$/,                           
-  price: /^\d{1,6}(\.\d{1,2})?$/,                 
-  image: /^https?:\/\/\S+\.\S+$/i,  
-
-};
+const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
+const quantityRegex = /^\d+$/;
+const priceRegex = /^\d+([.,]\d{1,2})?$/;
+const imageRegex = /^https?:\/\/\S+\.\S+$/i;
 
 export const validatePlant = (data) => {
   const errors = {};
 
-  
-  const check = (field, isValid, message) => {
-    if (errors[field]) return;
-    if (!data[field]) errors[field] = "This field is required";
-    else if (!isValid) errors[field] = message;
-  };
+  const requiredFields = [
+    "name",
+    "scientificName",
+    "category",
+    "exposition",
+    "watering",
+    "quantity",
+    "price",
+  ];
 
-  check("name", RULES.name.test(data.name), "Use letters only (2 to 50 characters)");
-  check("scientificName", RULES.scientificName.test(data.scientificName), 'Like "Mentha spicata": capital first letter, then lowercase');
-  check("category", RULES.label.test(data.category), "Use letters only (2 to 30 characters)");
-  check("exposition", RULES.label.test(data.exposition), "Use letters only (2 to 30 characters)");
-  check("watering", RULES.label.test(data.watering), "Use letters only (2 to 30 characters)");
-  check("quantity", RULES.quantity.test(data.quantity), "Use a whole number, 0 or more");
-  check("price", RULES.price.test(data.price) && Number(data.price) > 0, "Use a number above 0, like 15 or 15.5");
-  check("image", RULES.image.test(data.image), "Use a link starting with http:// or https://");
+  for (const field of requiredFields) {
+    if (data[field] === "") {
+      errors[field] = "This field is required";
+    }
+  }
+
+  if (!errors.name && !nameRegex.test(data.name)) {
+    errors.name = "Use 2 to 40 characters: letters, spaces, hyphens or apostrophes";
+  }
+
+  if (!errors.quantity && !quantityRegex.test(data.quantity)) {
+    errors.quantity = "Use a whole number, 0 or more";
+  }
+
+  if (!errors.price) {
+    const price = Number(data.price.replace(",", "."));
+
+    if (!priceRegex.test(data.price) || price <= 0) {
+      errors.price = "Use a number above 0 with at most 2 decimals";
+    }
+  }
+
+  if (data.image !== "" && !imageRegex.test(data.image)) {
+    errors.image = "Use a link starting with http:// or https://";
+  }
 
   return errors;
 };
 
-export const normalize = (text) =>text.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") .replace(/\s+/g, " ");
+export const normalize = (text) => {
+  let result = text.trim();
+  result = result.toLowerCase();
+  result = result.normalize("NFD");
+  result = result.replace(/[\u0300-\u036f]/g, "");
+  result = result.replace(/\s+/g, " ");
+  return result;
+};
 
-export const plantNameExists = (name, plants, ignoreId = null) => plants.some((p) => p.id !== ignoreId && normalize(p.name) === normalize(name));
+export const plantNameExists = (name, plants, ignoreId = null) => {
+  const newName = normalize(name);
+
+  for (const plant of plants) {
+    if (String(plant.id) === String(ignoreId)) {
+      continue;
+    }
+
+    if (normalize(plant.name) === newName) {
+      return true;
+    }
+  }
+
+  return false;
+};

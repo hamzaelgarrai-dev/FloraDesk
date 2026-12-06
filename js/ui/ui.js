@@ -37,11 +37,22 @@ export const hideWeatherError = () => {
   document.querySelector("#weather-error-message").classList.add("hidden");
 };
 
+
 // showing the selected city
 export const showCity = (name) => {
   document.querySelector("#weather-city").textContent = name;
 };
 
+// loading weather state 
+export const showLoadingState = () => {
+  document.querySelector("#weather-content").classList.add("hidden");   
+  document.querySelector("#weather-loader").classList.remove("hidden"); 
+};
+
+export const hideLoadingState = () => {
+  document.querySelector("#weather-loader").classList.add("hidden");
+  document.querySelector("#weather-content").classList.remove("hidden");
+};
 
 
 //STATS
@@ -171,8 +182,7 @@ export const showStockAlert =(plants)=>{
     text.textContent = `${lowPlants.length} plant${lowPlants.length > 1 ? "s are" : " is"} running low`;
 
 
-     list.innerHTML = lowPlants
-    .map((plant) => `
+     list.innerHTML = lowPlants.map((plant) => `
       <div class="grid grid-cols-[48px_1fr] items-center gap-3">
         <img src="${plant.image}" alt="${plant.name}" class="size-12 rounded-lg object-cover" />
         <div>
@@ -182,8 +192,7 @@ export const showStockAlert =(plants)=>{
           </small>
         </div>
       </div>`
-    )
-    .join("");
+    ).join("");
 }
 
 
