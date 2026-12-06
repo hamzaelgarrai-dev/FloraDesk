@@ -4,9 +4,6 @@ Application web de gestion d'inventaire pour une pépinière, avec la météo de
 
 Elle remplace un suivi du stock sur papier, qui provoquait des erreurs de comptage et des ruptures imprévues.
 
-![Capture d'écran de FloraDesk](docs/screenshot.png)
-
-**Site déployé :** [lien à ajouter](#)
 
 ## Fonctionnalités
 
